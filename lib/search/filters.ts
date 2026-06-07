@@ -5,7 +5,7 @@ export function applyFilters(products: Product[], filters: FilterParams): Produc
   const { vendor, minPrice, maxPrice, available } = filters;
 
   return products.filter((p) => {
-    if (vendor !== undefined && p.vendor.toLowerCase() !== vendor.toLowerCase()) return false;
+    if (vendor !== undefined && !p.vendor.toLowerCase().includes(vendor.toLowerCase())) return false;
     if (minPrice !== undefined && p.price < minPrice) return false;
     if (maxPrice !== undefined && p.price > maxPrice) return false;
     if (available !== undefined && p.available !== available) return false;
