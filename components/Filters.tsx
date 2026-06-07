@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useDebounce } from "@/hooks/useDebounce";
+import { DEBOUNCE_MS } from "@/lib/constants";
 
 type FilterValues = {
   vendor: string;
@@ -22,9 +23,9 @@ export default function Filters({ values, onChange }: Props) {
   const [minPrice, setMinPrice] = useState(values.minPrice);
   const [maxPrice, setMaxPrice] = useState(values.maxPrice);
 
-  const debouncedVendor = useDebounce(vendor, 300);
-  const debouncedMin = useDebounce(minPrice, 300);
-  const debouncedMax = useDebounce(maxPrice, 300);
+  const debouncedVendor = useDebounce(vendor, DEBOUNCE_MS);
+  const debouncedMin = useDebounce(minPrice, DEBOUNCE_MS);
+  const debouncedMax = useDebounce(maxPrice, DEBOUNCE_MS);
 
   useEffect(() => { onChange({ vendor: debouncedVendor }); }, [debouncedVendor]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { onChange({ minPrice: debouncedMin }); }, [debouncedMin]); // eslint-disable-line react-hooks/exhaustive-deps

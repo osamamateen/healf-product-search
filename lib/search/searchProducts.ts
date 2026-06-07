@@ -2,9 +2,7 @@ import type { Product } from "../products/types";
 import type { SearchParams, PaginatedResult } from "./types";
 import { applyFilters } from "./filters";
 import { paginate } from "./paginate";
-
-const DEFAULT_PAGE = 1;
-const DEFAULT_PAGE_SIZE = 20;
+import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE } from "../constants";
 
 export function searchProducts(products: Product[], params: SearchParams): PaginatedResult {
   const {

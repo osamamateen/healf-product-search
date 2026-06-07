@@ -1,6 +1,5 @@
 import { z } from "zod";
-
-const MAX_PAGE_SIZE = 100;
+import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from "../constants";
 
 /**
  * Schema for GET /api/products query parameters.
@@ -17,8 +16,8 @@ export const searchParamsSchema = z.object({
     .enum(["true", "false"])
     .transform((v) => v === "true")
     .optional(),
-  page: z.coerce.number().min(1).default(1),
-  pageSize: z.coerce.number().min(1).max(MAX_PAGE_SIZE).default(20),
+  page: z.coerce.number().min(1).default(DEFAULT_PAGE),
+  pageSize: z.coerce.number().min(1).max(MAX_PAGE_SIZE).default(DEFAULT_PAGE_SIZE),
 });
 
 export type ValidatedSearchParams = z.infer<typeof searchParamsSchema>;

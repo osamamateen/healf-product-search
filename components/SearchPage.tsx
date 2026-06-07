@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { useDebounce } from "@/hooks/useDebounce";
+import { DEBOUNCE_MS, DEFAULT_PAGE_SIZE, API_PRODUCTS_PATH } from "@/lib/constants";
 import SearchBar from "./SearchBar";
 import Filters from "./Filters";
 import ProductGrid from "./ProductGrid";
@@ -28,7 +29,7 @@ export default function SearchPage() {
   // Local state for the search input so typing feels instant.
   // The debounced value syncs to the URL after 300 ms.
   const [inputValue, setInputValue] = useState(urlQuery);
-  const debouncedQuery = useDebounce(inputValue, 300);
+  const debouncedQuery = useDebounce(inputValue, DEBOUNCE_MS);
 
   // When the debounced query differs from the URL, push it.
   // Using urlQuery as a ref-like guard avoids re-pushing on every render.
@@ -52,8 +53,8 @@ export default function SearchPage() {
     if (maxPrice) p.set("maxPrice", maxPrice);
     if (available) p.set("available", available);
     p.set("page", String(page));
-    p.set("pageSize", "20");
-    return `/api/products?${p}`;
+    p.set("pageSize", String(DEFAULT_PAGE_SIZE));
+    return `${API_PRODUCTS_PATH}?${p}`;
   }, [urlQuery, vendor, minPrice, maxPrice, available, page]);
 
   useEffect(() => {

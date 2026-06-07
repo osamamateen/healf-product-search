@@ -1,4 +1,5 @@
 import type { ApiProduct } from "@/types/api";
+import { CURRENCY_SYMBOL } from "@/lib/constants";
 
 export default function ProductCard({ product }: { product: ApiProduct }) {
   return (
@@ -18,7 +19,7 @@ export default function ProductCard({ product }: { product: ApiProduct }) {
       </div>
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-gray-100">
         <span className="font-bold text-gray-900">
-          {product.price > 0 ? `£${product.price.toFixed(2)}` : "—"}
+          {product.price > 0 ? `${CURRENCY_SYMBOL}${product.price.toFixed(2)}` : "—"}
         </span>
         <span
           className={`text-xs font-medium px-2 py-0.5 rounded-full ${

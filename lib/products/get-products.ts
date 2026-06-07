@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { parseCsv } from "./parse-csv";
 import type { Product } from "./types";
+import { ACTIVE_STATUS } from "../constants";
 
 const CSV_PATH = path.join(process.cwd(), "products.csv");
 
@@ -95,7 +96,7 @@ function toProduct(row: string[], index: ColumnIndex): Product | null {
     description,
     vendor,
     price: parsePrice(row[index.priceRange]),
-    available: status === "ACTIVE" && totalInventory > 0,
+    available: status === ACTIVE_STATUS && totalInventory > 0,
     searchText: `${title} ${description} ${vendor}`.toLowerCase(),
   };
 }

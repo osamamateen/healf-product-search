@@ -1,7 +1,9 @@
+import { LOADING_SKELETON_COUNT } from "@/lib/constants";
+
 export default function LoadingState() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-      {Array.from({ length: 8 }).map((_, i) => (
+      {Array.from({ length: LOADING_SKELETON_COUNT }).map((_, i) => (
         <div
           key={i}
           className="bg-white border border-gray-200 rounded-lg p-4 animate-pulse"
