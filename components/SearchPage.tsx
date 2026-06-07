@@ -66,13 +66,7 @@ export default function SearchPage() {
       .then(async (res) => {
         const json: unknown = await res.json();
         if (!res.ok) {
-          const msg =
-            typeof json === "object" &&
-            json !== null &&
-            "error" in json &&
-            typeof (json as { error: unknown }).error === "string"
-              ? (json as { error: string }).error
-              : "Request failed";
+          const msg = "Request failed";
           throw new Error(msg);
         }
         setResult(json as ProductsSuccessResponse);
