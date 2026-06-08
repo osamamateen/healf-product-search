@@ -27,4 +27,4 @@ yarn-error.log*
 next-env.d.ts
 
 # data files
-data/products.csv
+# data/products.csv
