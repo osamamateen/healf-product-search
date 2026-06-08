@@ -7,10 +7,6 @@ import { ACTIVE_STATUS } from "../constants";
 
 const CSV_PATH = path.join(process.cwd(), "products.csv");
 
-/**
- * Columns we read out of the raw Shopify/Airbyte export. The file has many
- * more, but Phase 1 only needs these six source fields.
- */
 const COLUMNS = {
   id: "ID",
   title: "TITLE",
@@ -21,20 +17,11 @@ const COLUMNS = {
   priceRange: "PRICE_RANGE_V2",
 } as const;
 
-/**
- * Cache the parsed catalogue on `globalThis` so the (large) CSV is read and
- * normalized exactly once per process — and survives Next.js dev hot-reloads,
- * which can otherwise re-evaluate this module and drop a plain module-level
- * variable.
- */
 const globalCache = globalThis as typeof globalThis & {
   __productsCache?: Promise<Product[]>;
 };
 
-/**
- * Returns the normalized product catalogue. The CSV is parsed on the first
- * call only; every later call resolves the same cached promise.
- */
+
 export function getProducts(): Promise<Product[]> {
   globalCache.__productsCache ??= loadProducts();
   return globalCache.__productsCache;
@@ -58,7 +45,7 @@ async function loadProducts(): Promise<Product[]> {
 
 type ColumnIndex = Record<keyof typeof COLUMNS, number>;
 
-/** Resolve each needed column to its position, so we don't rely on order. */
+/** Resolve each needed column to its position */
 function buildHeaderIndex(header: string[]): ColumnIndex {
   const positionByName = new Map<string, number>();
   header.forEach((name, i) => {
