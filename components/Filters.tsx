@@ -23,18 +23,14 @@ export default function Filters({ values, onChange }: Props) {
   const [minPrice, setMinPrice] = useState(values.minPrice);
   const [maxPrice, setMaxPrice] = useState(values.maxPrice);
 
-  const filters = {
-    vendor,
-    minPrice,
-    maxPrice,
-  };
+  const debouncedVendor = useDebounce(vendor, DEBOUNCE_MS);
+  const debouncedMin = useDebounce(minPrice, DEBOUNCE_MS);
+  const debouncedMax = useDebounce(maxPrice, DEBOUNCE_MS);
 
-  const debouncedFilters = useDebounce(filters, DEBOUNCE_MS);
+  useEffect(() => { onChange({ vendor: debouncedVendor }); }, [debouncedVendor]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onChange({ minPrice: debouncedMin }); }, [debouncedMin]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { onChange({ maxPrice: debouncedMax }); }, [debouncedMax]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => {
-    onChange(debouncedFilters);
-  }, [debouncedFilters, onChange]);
-  
   const hasActiveFilters =
     !!(vendor || minPrice || maxPrice || values.available);
 

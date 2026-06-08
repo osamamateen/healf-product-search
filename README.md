@@ -92,7 +92,7 @@ My next step would likely be a database like PostgreSQL or a search engine like 
 
 ---
 
-Running the Project
+## Running the Project
 
 ```
 npm install

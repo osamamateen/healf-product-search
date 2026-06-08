@@ -5,7 +5,7 @@ import { parseCsv } from "./parse-csv";
 import type { Product } from "./types";
 import { ACTIVE_STATUS } from "../constants";
 
-const CSV_PATH = path.join(process.cwd(), "products.csv");
+const CSV_PATH = path.join(process.cwd(), "./data/products.csv");
 
 const COLUMNS = {
   id: "ID",
