@@ -80,16 +80,6 @@ I chose not to introduce Redis because the current dataset and architecture do n
 
 An in-memory cache keeps the implementation simpler while still avoiding repeated CSV parsing.
 
-
-## What I Would Do Differently With More Time
-
-The current implementation uses in-memory linear scans, which works well for this project size but would eventually become inefficient as catalogue size and concurrency grow.
-
-With more time, I would move search into a proper indexed search layer earlier in the architecture evolution.
-
-My next step would likely be a database like PostgreSQL or a search engine like Elasticsearch, while keeping the API layer relatively unchanged.
-
-
 ---
 
 ## Running the Project
